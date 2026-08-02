@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Dark theme (default) — Charcoal Blue ===== */
+:root,
+[data-theme="dark"] {
+  --bg-page: #111827;
+  --bg-card: #1f2937;
+  --border-default: #374151;
+
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+
+  --text-primary: #f9fafb;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+
+  --success: #4ade80;
+  --whatsapp: #22c55e;
+}
+
+/* ===== Light theme ===== */
+[data-theme="light"] {
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --border-default: #e2e8f0;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --success: #16a34a;
+  --whatsapp: #16a34a;
+}
+
+html {
+  transition: background-color 0.3s ease;
+}
+
+body {
+  background-color: var(--bg-page);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold
+      bg-[var(--accent)] text-white
+      transition-all duration-300 ease-in-out
+      hover:bg-[var(--accent-hover)] hover:shadow-[0_0_25px_var(--accent)] hover:-translate-y-0.5
+      active:scale-95 active:translate-y-0
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]
+      disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold
+      border-2 border-[var(--accent)] text-[var(--accent)] bg-transparent
+      transition-all duration-300 ease-in-out
+      hover:bg-[var(--accent)] hover:text-white hover:-translate-y-0.5
+      active:scale-95 active:translate-y-0
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)];
+  }
+
+  .btn-icon {
+    @apply flex items-center justify-center rounded-full
+      transition-all duration-300 ease-in-out
+      hover:scale-110 active:scale-95
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)];
+  }
+}
+
+@layer utilities {
+  .img::after {
+    content: "";
+    width: 98.95%;
+    height: 98.95%;
+    position: absolute;
+    border-width: 5px;
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    margin-left: -49%;
+    margin-top: -49%;
+    border-style: solid solid dotted dotted;
+    border-color: var(--accent);
+    animation: dotted-right 4s linear infinite;
+    will-change: transform;
+  }
+  .img::before {
+    content: "";
+    width: 95%;
+    height: 95%;
+    position: absolute;
+    border-width: 4px;
+    border-radius: 50%;
+    bottom: 52%;
+    right: 52%;
+    margin-right: -50%;
+    margin-bottom: -50%;
+    border-style: solid dotted solid dotted;
+    border-color: var(--accent);
+    animation: dotted-left 3s linear infinite;
+    will-change: transform;
+  }
+}
+
+@keyframes dotted-right {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(365deg);
+  }
+}
+
+@keyframes dotted-left {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(-365deg);
+  }
+}
+
+.check {
+  position: relative;
+  top: -40px;
+  right: -55px;
+  background: var(--accent);
+  color: var(--bg-page);
+  border-radius: 100%;
+  width: 32px;
+  height: 32px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  box-shadow: 0 0 15px var(--accent);
+  transition: box-shadow 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .check {
+    top: -65px;
+    right: -90px;
+    width: 40px;
+    height: 40px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Keep the SEO marquee gently moving (slowed down) instead of fully
+     frozen — a continuous horizontal scroll at reduced speed is
+     considered safe motion, unlike large parallax/flashing effects. */
+  .marquee-track {
+    animation-duration: 60s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+/* ===== SEO marquee ===== */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 45s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}

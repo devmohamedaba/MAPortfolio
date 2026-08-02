@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Preload the Hero image — it's the Largest Contentful Paint (LCP)
+         element on the homepage, so loading it before the parser reaches
+         the <img> tag noticeably improves perceived load speed. -->
+    <link rel="preload" as="image" href="/Aipic.png" fetchpriority="high" />
+
+    <!-- Logo wordmark font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Yellowtail&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Primary SEO -->
+    <title>Mohamed Abayazid | Front-End Developer & SEO Specialist</title>
+    <meta
+      name="description"
+      content="Mohamed Abayazid — Front-End Developer specialized in React, TypeScript & Tailwind CSS, building fast, SEO-optimized, and bilingual (Arabic/English) web experiences."
+    />
+    <meta
+      name="keywords"
+      content="Mohamed Abayazid, Front-End Developer, React Developer, SEO Specialist, Web Developer Egypt, Tailwind CSS, TypeScript, Lahazat Moments"
+    />
+    <meta name="author" content="Mohamed Abayazid" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://mohamedabayazid.vercel.app/" />
+
+    <!-- Search engine verification — replace with your real code -->
+    <meta name="google-site-verification" content="YOUR_CODE_HERE" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Mohamed Abayazid | Front-End Developer & SEO Specialist"
+    />
+    <meta
+      property="og:description"
+      content="Front-End Developer specialized in React, TypeScript & Tailwind CSS, building fast, SEO-optimized, and bilingual web experiences."
+    />
+    <meta
+      property="og:image"
+      content="https://mohamedabayazid.vercel.app/og-image.png"
+    />
+    <meta property="og:url" content="https://mohamedabayazid.vercel.app/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Mohamed Abayazid Portfolio" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Mohamed Abayazid | Front-End Developer & SEO Specialist"
+    />
+    <meta
+      name="twitter:description"
+      content="Front-End Developer specialized in React, TypeScript & Tailwind CSS."
+    />
+    <meta
+      name="twitter:image"
+      content="https://mohamedabayazid.vercel.app/og-image.png"
+    />
+
+    <!-- Theme -->
+    <meta name="theme-color" content="#111827" />
+
+    <!-- JSON-LD Structured Data: Person -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mohamed Abayazid",
+        "jobTitle": "Front-End Developer & SEO Specialist",
+        "url": "https://mohamedabayazid.vercel.app/",
+        "image": "https://mohamedabayazid.vercel.app/Aipic.png",
+        "sameAs": [
+          "https://github.com/devmohamedaba",
+          "https://www.linkedin.com/in/mohamed-abayazid-730b91357/"
+        ],
+        "knowsAbout": [
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "SEO",
+          "Web Performance"
+        ]
+      }
+    </script>
+
+    <!-- JSON-LD Structured Data: WebSite (enables Sitelinks Search Box eligibility) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Mohamed Abayazid Portfolio",
+        "url": "https://mohamedabayazid.vercel.app/"
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
